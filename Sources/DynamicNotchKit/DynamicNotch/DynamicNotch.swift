@@ -303,12 +303,18 @@ extension DynamicNotch {
         closePanelTask?.cancel()
         closePanelTask = Task {
             try? await Task.sleep(for: .seconds(0.25)) // Wait for most of animation
-            guard Task.isCancelled != true else { return }
+            guard Task.isCancelled != true else {
+                completion?()
+                return
+            }
 
             // Fade out window to hide any closing glitches
             await fadeOutWindow()
 
-            guard Task.isCancelled != true else { return }
+            guard Task.isCancelled != true else {
+                completion?()
+                return
+            }
             deinitializeWindow()
             completion?()
         }
