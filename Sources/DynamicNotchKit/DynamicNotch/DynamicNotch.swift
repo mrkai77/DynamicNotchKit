@@ -302,6 +302,8 @@ extension DynamicNotch {
 
         closePanelTask?.cancel()
         closePanelTask = Task {
+            defer { completion?() }
+
             try? await Task.sleep(for: .seconds(0.25)) // Wait for most of animation
             guard Task.isCancelled != true else { return }
 
@@ -310,7 +312,6 @@ extension DynamicNotch {
 
             guard Task.isCancelled != true else { return }
             deinitializeWindow()
-            completion?()
         }
     }
 
